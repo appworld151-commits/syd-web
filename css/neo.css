@@ -1,0 +1,55 @@
+/* NEO look: dark brutalist style, giant outline type, one accent colour (from the demo video) */
+body.neo{--bg:#050505;--c:#0e0e0e;--c2:#1a1a1a;--t:#f2f2f2;--m:#9a9a9a;--b:#2b2b2b;--a:#f5e642;--ink:#000;--disp:"Bebas Neue",Anton,Impact,"Arial Narrow",sans-serif;
+background:#050505 radial-gradient(#ffffff1c 1px,transparent 1px) 0 0/26px 26px;background-attachment:fixed}
+body.neo nav{background:#080808;border-radius:0;border-inline-end:1px solid var(--b)}
+body.neo nav h1{font-family:var(--disp);font-size:26px;font-weight:400;letter-spacing:2px;color:var(--t)}
+body.neo nav h1::after{content:".";color:var(--a)}
+body.neo nav button{border-radius:4px;text-transform:uppercase;letter-spacing:.5px;font-size:13px}
+body.neo nav button.on{background:var(--a);color:var(--ink);font-weight:700}
+body.neo h2{font-family:var(--disp);font-weight:400;font-size:clamp(34px,6vw,56px);letter-spacing:1px;text-transform:uppercase;line-height:1;margin:0}
+body.neo .card,body.neo .pc{border-radius:6px;background:#0e0e0e;border-color:var(--b)}
+body.neo .card:hover,body.neo .pc:hover:not(:disabled){border-color:var(--a)}
+body.neo .btn,body.neo button.btn{background:var(--a);color:var(--ink);border-radius:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+body.neo .btn.g{background:var(--c2);color:var(--t)}
+body.neo .big,body.neo .st b,body.neo .pc span,body.neo .pc span.price{color:var(--a)}
+body.neo .bars i{background:var(--a);border-radius:2px 2px 0 0}
+body.neo input:focus,body.neo select:focus{border-color:var(--a)}
+body.neo :focus-visible{outline-color:var(--a)}
+body.neo .toast{background:var(--a);color:var(--ink)}
+[lang=ckb] body.neo h2,[lang=ckb] body.neo nav h1,[lang=ckb] .hero .w1,[lang=ckb] .hero .w2,[lang=ckb] .hero .cta h3{font-family:var(--disp)!important}
+
+/* home hero */
+.hero{direction:ltr;text-align:left;padding:4px 0 40px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--m);font-size:13px}
+.hero .dots{display:flex;gap:8px;padding:6px 10px;border:1px solid var(--b);border-radius:99px;background:#000}
+.hero .dots button{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;border:2px solid transparent}
+.hero .dots button.on{border-color:#fff}
+.hero .w1{font-family:var(--disp);font-size:clamp(90px,24vw,300px);line-height:.82;color:transparent;-webkit-text-stroke:2px var(--a);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--a) 55%,transparent));margin:14px 0 0;letter-spacing:2px;text-transform:uppercase}
+.hero .mid{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:-6px}
+.hero .who{flex:1;min-width:260px}
+.hero .hi{font-size:22px;font-weight:700}
+.hero .w2{display:inline-block;font-family:var(--disp);font-size:clamp(56px,11vw,120px);line-height:1;background:var(--a);color:var(--ink);padding:0 14px;margin:4px 0 10px;text-transform:uppercase}
+.hero .sub{font-weight:700;display:flex;gap:8px;align-items:center}.hero .sub::before{content:"";width:8px;height:8px;background:var(--a)}
+.hero p{color:#c9c9c9;max-width:520px;line-height:1.6}
+.hero .logo{width:min(220px,40vw);aspect-ratio:1;border-radius:50%;background:var(--a);display:grid;place-items:center;overflow:hidden;flex:none}
+.hero .logo img{width:78%;height:78%;object-fit:contain}
+.hero .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.hero .stats b{display:block;font-family:var(--disp);font-size:52px;font-weight:400;line-height:1;color:var(--a)}
+.hero .stats small{color:var(--m)}
+.hero .bench{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hero .bench div{border:1px solid var(--b);border-radius:6px;padding:14px;background:#0b0b0b}
+.hero .bench b{display:block;margin-bottom:4px}.hero .bench span{color:var(--m);font-size:13px;line-height:1.5}
+.hero .cta{text-align:center;margin-top:56px}
+.hero .cta h3{font-family:var(--disp);font-weight:400;font-size:clamp(44px,9vw,110px);line-height:.95;margin:0 0 16px;color:#fff;text-shadow:0 0 18px #fff9,0 0 60px color-mix(in srgb,var(--a) 70%,transparent);text-transform:uppercase}
+.hero .cta h3 i{font-style:normal;color:var(--a)}
+.hero .cta .btn{font-size:16px;padding:12px 26px}
+@media(max-width:800px){body.neo nav button{border-radius:4px}}
+
+/* entrance, like the video: outline fades in, tagline types out */
+@media(prefers-reduced-motion:no-preference){
+.hero .w1{animation:km-in .9s ease-out both}.hero .w2{animation:km-in .6s .25s ease-out both}
+.hero .sub span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:100%;animation:km-type 1.8s .5s steps(34) both}
+.hero .cta h3{animation:km-glow 2.4s ease-in-out infinite alternate}}
+@keyframes km-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes km-type{from{max-width:0}to{max-width:100%}}
+@keyframes km-glow{from{filter:brightness(.85)}to{filter:brightness(1.15)}}

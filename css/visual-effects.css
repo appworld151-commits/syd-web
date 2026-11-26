@@ -1,0 +1,30 @@
+/* KURDO MARKET interactive visual layer; restrained and performance-aware */
+body.km-fx-enabled #app{animation:km-page-in .28s ease both}
+body.km-fx-enabled .card,body.km-fx-enabled .pc,body.km-fx-enabled button.btn,body.km-fx-enabled nav button{transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease}
+body.km-fx-enabled .card:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 26%,transparent),0 12px 28px #0003}
+body.km-fx-enabled .pc:hover:not(:disabled),body.km-fx-enabled button.btn:hover:not(:disabled){box-shadow:0 0 14px color-mix(in srgb,var(--a) 28%,transparent),0 8px 22px #0003;filter:brightness(1.04)}
+body.km-fx-enabled button.btn:active,body.km-fx-enabled .pc:active:not(:disabled){transform:scale(.985)}
+body.km-fx-enabled nav button:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 22%,transparent)}
+body.km-fx-enabled #bg::after{content:"";position:absolute;inset:0;opacity:.10;background-image:linear-gradient(to right,var(--a) 1px,transparent 1px),linear-gradient(to bottom,var(--a) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 88%);animation:km-grid-drift 22s linear infinite}
+body.km-fx-enabled .hero .logo{animation:km-logo-pulse 4s ease-in-out infinite}
+#km-fx-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;opacity:.55}
+#km-fx-ring{position:fixed;left:0;top:0;width:18px;height:18px;border:1px solid var(--a);border-radius:50%;pointer-events:none;z-index:31;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 12px color-mix(in srgb,var(--a) 50%,transparent);transition:width .12s,height .12s,opacity .12s}
+body.km-fx-cursor #km-fx-ring{opacity:.5}
+body.km-fx-cursor button:hover~#km-fx-ring{width:30px;height:30px}
+#km-welcome{position:fixed;inset:0;z-index:1000;background:#050505;color:#f5f5f5;display:grid;place-items:center;overflow:hidden;transition:opacity .45s ease,visibility .45s}
+#km-welcome::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--a) 20%,transparent),transparent 48%);animation:km-welcome-glow 2.2s ease-in-out infinite alternate}
+#km-welcome .kw-inner{position:relative;text-align:center;padding:24px}
+#km-welcome .kw-mark{font:clamp(42px,12vw,120px)/.95 var(--disp,Impact,sans-serif);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px var(--a);text-shadow:0 0 25px color-mix(in srgb,var(--a) 24%,transparent);animation:km-mark-in .7s ease both}
+#km-welcome .kw-sub{margin-top:14px;letter-spacing:.28em;text-transform:uppercase;font-size:clamp(10px,2vw,14px);color:var(--a);animation:km-mark-in .7s .22s ease both}
+#km-welcome .kw-line{height:2px;width:min(220px,60vw);background:var(--a);margin:22px auto 0;transform-origin:left;animation:km-line .9s .15s ease both}
+#km-welcome.km-hide{opacity:0;visibility:hidden}
+body.km-fx-reduced #km-fx-canvas,body.km-fx-reduced #km-fx-ring,body.km-fx-reduced #km-welcome::before{display:none!important}
+body.km-fx-reduced.km-fx-enabled #app,body.km-fx-reduced.km-fx-enabled .hero .logo{animation:none!important}
+@keyframes km-page-in{from{opacity:.82;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes km-grid-drift{to{background-position:36px 36px}}
+@keyframes km-logo-pulse{0%,100%{filter:drop-shadow(0 0 0 color-mix(in srgb,var(--a) 0%,transparent))}50%{filter:drop-shadow(0 0 13px color-mix(in srgb,var(--a) 28%,transparent))}}
+@keyframes km-welcome-glow{from{transform:scale(.92);opacity:.65}to{transform:scale(1.12);opacity:1}}
+@keyframes km-mark-in{from{opacity:0;transform:translateY(18px);letter-spacing:.2em}to{opacity:1;transform:none;letter-spacing:.06em}}
+@keyframes km-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(hover:none),(max-width:800px){#km-fx-ring{display:none!important}body.km-fx-enabled #bg::after{opacity:.055;background-size:48px 48px}}
+@media(prefers-reduced-motion:reduce){body.km-fx-enabled #app,body.km-fx-enabled *,#km-welcome,#km-welcome *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}#km-fx-canvas,#km-fx-ring{display:none!important}}
